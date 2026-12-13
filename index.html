@@ -5,33 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сессия: тест пен билет</title>
 <meta name="claude:search" content="A Kazakh and Russian exam study app. Take multiple-choice tests in political science and information technology, memorise questions with flashcards, draw state and law theory exam tickets with short answers, and read lecture notes. Quiz trainer with progress and mistake review, styled as a dark pixel-art library with a lantern, an owl and speech bubbles.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap">
 <style>
 /* Pixel library: lantern light, wooden shelves, speech bubbles */
-:root{color-scheme:dark;--night:#1b100c;--panel:#2d1d14;--panel-hi:#3d2819;--edge:#6e4a2d;--ink:#f3e4cb;--mute:#bea586;--gold:#e2b56f;--spark:#f4c84e;--ember:#d8572f;--bubble:#ece6dd;--bubble-ink:#2b2220;--ok:#a9d67c;--ok-bg:#26361c;--no:#ff9a7e;--no-bg:#48201a;--pix:"Tiny5","Courier New",monospace;--shadow:#0d0705}
+:root{color-scheme:dark;--night:#1b100c;--panel:#2d1d14;--panel-hi:#3d2819;--edge:#6e4a2d;--ink:#f3e4cb;--mute:#bea586;--gold:#e2b56f;--spark:#f4c84e;--ember:#d8572f;--bubble:#ece6dd;--bubble-ink:#2b2220;--ok:#a9d67c;--ok-bg:#26361c;--no:#ff9a7e;--no-bg:#48201a;--shadow:#0d0705}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--night)}
 body{color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-wrap:anywhere;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 420px at calc(50% + 300px) 40px,rgba(255,176,72,.20),transparent 70%),linear-gradient(rgba(27,16,12,.74),rgba(27,16,12,.86)),var(--shelves) 0 0/480px 384px;image-rendering:pixelated}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px 72px}
 header{display:flex;align-items:center;gap:10px;padding:14px 0;min-height:88px}
-header a.logo{font:32px/1 var(--pix);color:var(--ink);text-decoration:none;margin-right:auto;text-shadow:3px 3px 0 var(--shadow)}
-header a.logo b{color:var(--ember);font-weight:400}
-h1,h2,.score{font-family:var(--pix);font-weight:400;text-shadow:3px 3px 0 var(--shadow)}
-h1{font-size:34px;line-height:1.15;margin:10px 0 8px;text-wrap:balance}
-h2{font-size:24px;color:var(--gold);margin:30px 0 14px}
+header a.logo{font:700 24px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;text-shadow:3px 3px 0 var(--shadow)}
+header a.logo b{color:var(--ember)}
+h1,h2,.score{font-weight:700;text-shadow:2px 2px 0 var(--shadow)}
+h1{font-size:28px;line-height:1.25;margin:10px 0 8px;text-wrap:balance}
+h2{font-size:20px;color:var(--gold);margin:30px 0 14px}
 p.sub{color:var(--mute);margin-bottom:16px}
 
 /* stepped pixel border: four offset shadows leave the corners notched */
 button,.btn,.card,input[type=search],textarea{box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge);border:0;border-radius:0;background:var(--panel);color:var(--ink)}
-button,.btn{font:19px/1.25 var(--pix);padding:11px 16px;margin:3px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;background:var(--panel-hi)}
+button,.btn{font:600 16px/1.35 "Segoe UI",system-ui,sans-serif;padding:11px 16px;margin:3px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;background:var(--panel-hi)}
 button:hover:not(:disabled),.btn:hover,a.card:hover{--edge:#e2b56f}
 button:active:not(:disabled),.btn:active{transform:translateY(2px)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--spark);outline-offset:5px}
 button:disabled{opacity:.42;cursor:default}
 .primary,button[aria-pressed=true]{background:var(--gold);color:#2b170c;--edge:#8a5a2c}
 .primary:hover:not(:disabled){--edge:#ffe2a8}
-.small{font-size:17px;padding:6px 11px}
+.small{font-size:14px;padding:6px 11px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .row>.grow{flex:1 1 180px}
 .card{padding:18px;margin:0 3px 18px;background:rgba(45,29,20,.97)}
@@ -42,7 +41,7 @@ a.card{display:block;text-decoration:none}
 .bar{height:10px;background:var(--shadow);margin:12px 3px 6px}
 .bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--spark) 0 8px,#b9862f 8px 10px)}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
-.chip{font-size:17px;padding:7px 12px}
+.chip{font-size:14px;padding:7px 12px}
 
 /* the question is the speech bubble from the reference */
 .q{position:relative;background:var(--bubble);color:var(--bubble-ink);font-size:18px;font-weight:600;line-height:1.45;padding:15px 16px;margin:3px 3px 30px;box-shadow:0 -3px 0 var(--bubble),0 3px 0 var(--bubble),-3px 0 0 var(--bubble),3px 0 0 var(--bubble),0 7px 0 var(--shadow)}
@@ -50,7 +49,7 @@ a.card{display:block;text-decoration:none}
 .q::before{content:"";position:absolute;left:26px;top:calc(100% + 9px);width:12px;height:6px;background:var(--bubble)}
 
 .opt{display:flex;gap:12px;width:calc(100% - 6px);text-align:left;margin:0 3px 13px;align-items:flex-start;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-.opt b{font:20px/1.2 var(--pix);color:var(--gold);min-width:1em}
+.opt b{font-weight:700;color:var(--gold);min-width:1em}
 .opt.sel{--edge:var(--spark);background:#55361d}
 .opt.ok{--edge:var(--ok);background:var(--ok-bg)}
 .opt.no{--edge:var(--no);background:var(--no-bg)}
@@ -63,10 +62,10 @@ input[type=search],textarea{font:16px/1.5 "Segoe UI",system-ui,sans-serif;paddin
 textarea{min-height:120px;resize:vertical;margin-top:12px}
 .row input[type=search]{width:auto;flex:1 1 180px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:14px}
-.grid a{padding:12px 0 8px;font-size:26px}
+.grid a{padding:12px 0 8px;font-size:20px}
 .dots{display:block;font:11px/1.4 "Segoe UI",sans-serif;letter-spacing:2px;color:#7a5a42}
 .dots em{font-style:normal;color:var(--spark)}
-.score{font-size:76px;line-height:1;color:var(--spark);margin-bottom:6px}
+.score{font-size:58px;line-height:1.1;color:var(--spark);margin-bottom:6px}
 article p{margin-bottom:12px;max-width:68ch}
 article p.b{font-weight:700;color:var(--gold);margin-top:20px}
 .flash{min-height:200px}
@@ -78,7 +77,7 @@ footer{margin-top:34px}
 .hero .owl{flex:0 0 auto;width:96px;height:114px;background-image:var(--owl)}
 .hero h1{margin-top:0}
 .hero p.sub{margin-bottom:0}
-.say{position:relative;align-self:flex-start;font:30px/1 var(--pix);background:var(--bubble);color:var(--bubble-ink);padding:6px 12px;margin-left:-6px;box-shadow:0 -3px 0 var(--bubble),0 3px 0 var(--bubble),-3px 0 0 var(--bubble),3px 0 0 var(--bubble)}
+.say{position:relative;align-self:flex-start;font:700 22px/1.2 "Segoe UI",system-ui,sans-serif;background:var(--bubble);color:var(--bubble-ink);padding:6px 12px;margin-left:-6px;box-shadow:0 -3px 0 var(--bubble),0 3px 0 var(--bubble),-3px 0 0 var(--bubble),3px 0 0 var(--bubble)}
 .say::after{content:"";position:absolute;left:6px;top:calc(100% + 3px);width:8px;height:6px;background:var(--bubble)}
 .owlbox{flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
 .lantern{position:relative;width:44px;height:88px;margin:-14px 14px 0 0;background-image:var(--lantern)}
@@ -86,7 +85,7 @@ footer{margin-top:34px}
 .lantern::after{left:12px;top:28px}
 .twinkle{position:fixed;z-index:-1;pointer-events:none}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.6)}}
-@media (max-width:520px){h1{font-size:29px}.hero{gap:12px}.hero .owl{width:72px;height:86px}.say{font-size:24px}}
+@media (max-width:520px){h1{font-size:23px}.hero{gap:12px}.hero .owl{width:72px;height:86px}.say{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.lantern::after,.twinkle{animation:none}button:active{transform:none}}
 </style>
 </head>
