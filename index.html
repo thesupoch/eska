@@ -85,8 +85,10 @@ footer{margin-top:34px}
 .lantern::after,.twinkle{content:"";position:absolute;width:21px;height:21px;background:var(--star) center/contain no-repeat;image-rendering:pixelated;animation:twinkle 3.2s steps(2,end) infinite}
 .lantern::after{left:12px;top:28px}
 .twinkle{position:fixed;z-index:-1;pointer-events:none}
+.say[data-type]{font-size:16px;max-width:130px;text-align:center}
+.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.6)}}
-@media (max-width:520px){h1{font-size:23px}.hero{gap:12px}.hero .owl{width:72px;height:86px}.say{font-size:19px}}
+@media (max-width:520px){h1{font-size:23px}.hero{gap:12px}.hero .owl{width:72px;height:86px}.say{font-size:19px}.say[data-type]{font-size:14px;max-width:104px}}
 @media (prefers-reduced-motion:reduce){.lantern::after,.twinkle{animation:none}button:active{transform:none}}
 </style>
 </head>
@@ -103,8 +105,8 @@ footer{margin-top:34px}
 <script>
 const D=JSON.parse(document.getElementById('data').textContent);
 const L={
-kk:{tk:'билет',home:'Емтиханға дайындық',homeSub:'Тест тапсыр, билет тарт, есте қалмағанын қайтала.',tests:'Тесттер',tickets:'Билеттер',lectures:'Дәрістер',ticketsName:'Мемлекет және құқық теориясы мен тарихы',engName:'Шетел тілі I (ағылшын тілі)',engNote:'Жауаптарды AI (Claude) жазған, файлда жауап болмаған. Эсселер — үлгі ғана: өзіңіз туралы деректерді ауыстырыңыз (мамандық заңгер деп алынды).',learned:'жатталды',qs:'сұрақ',mods:'Бөлімдер',count:'Сұрақ саны',all:'Барлығы',mode:'Режим',train:'Жаттығу',exam:'Емтихан',trainHint:'Жауаптың дұрыстығы бірден көрінеді.',examHint:'Нәтиже тест соңында шығады.',start:'Тестті бастау',cards:'Карточкамен жаттау',mistakes:'Қателермен жұмыс',bank:'Барлық сұрақтар мен жауаптар',back:'Артқа',next:'Келесі',prev:'Алдыңғы',finish:'Аяқтау',result:'Нәтиже',correct:'дұрыс',wrongList:'Қате жауаптар',yours:'Сіздің жауабыңыз',none:'жауап берілмеді',again:'Қайта тапсыру',perfect:'Барлық жауап дұрыс!',show:'Жауапты көрсету',know:'Білемін',repeat:'Тағы қайталау',left:'қалды',done:'Бұл жинақ толық жатталды',restart:'Басынан бастау',search:'Іздеу…',hide:'Жауаптарды жасыру',unhide:'Жауаптарды ашу',nothing:'Ештеңе табылмады.',draw:'Билет тарту',all90:'Барлық сұрақты карточкамен жаттау',ticket:'Билет',mark:'Жаттадым',marked:'✓ Жатталды',edit:'Жауапты өзгерту',save:'Сақтау',cancel:'Болдырмау',orig:'Бастапқы жауап',own:'Өз жауабыңыз сақталған',examTicket:'Емтихан режимі',examSub:'Алдымен өзіңіз жауап беріңіз, содан кейін салыстырыңыз.',write:'Жауабыңызды жазыңыз (міндетті емес)',compare:'Жауаптармен салыстыру',other:'Басқа билет',knew:'Білдім',forgot:'Білмедім',aiNote:'Билет жауаптары — AI (Claude) жазған қысқаша жоспар, файлда жауап болмаған. Дәріспен және заңның қолданыстағы мәтінімен тексеріңіз.',ictNote:'АКТ файлында дұрыс жауап белгіленбеген: жауаптарды AI (Claude) анықтады.',polNote:'Дұрыс жауаптар файлдағы «А жауабы дұрыс» ережесі бойынша.',lecNote:'Дәрістер файлдағы мәтін күйінде берілген. Кейбір нормалар ескірген болуы мүмкін (мысалы, өлім жазасы мен 1995 ж. Конституция туралы).',reset:'Прогресті өшіру',sure:'Өшіруді растау үшін қайта басыңыз'},
-ru:{tk:'билетов',home:'Подготовка к экзамену',homeSub:'Проходи тесты, тяни билеты, повторяй то, что не запомнилось.',tests:'Тесты',tickets:'Билеты',lectures:'Лекции',ticketsName:'Теория и история государства и права',engName:'Иностранный язык I (английский)',engNote:'Ответы написал AI (Claude): в файле их не было. Сочинения — это образцы: замените факты о себе на свои (специальность взята «юрист»).',learned:'выучено',qs:'вопросов',mods:'Разделы',count:'Количество вопросов',all:'Все',mode:'Режим',train:'Тренировка',exam:'Экзамен',trainHint:'Правильность ответа видна сразу.',examHint:'Результат — в конце теста.',start:'Начать тест',cards:'Заучивать карточками',mistakes:'Работа над ошибками',bank:'Все вопросы и ответы',back:'Назад',next:'Дальше',prev:'Предыдущий',finish:'Завершить',result:'Результат',correct:'правильно',wrongList:'Ошибки',yours:'Ваш ответ',none:'нет ответа',again:'Пройти ещё раз',perfect:'Все ответы верные!',show:'Показать ответ',know:'Знаю',repeat:'Повторить ещё',left:'осталось',done:'Этот набор выучен полностью',restart:'Начать сначала',search:'Поиск…',hide:'Скрыть ответы',unhide:'Открыть ответы',nothing:'Ничего не найдено.',draw:'Тянуть билет',all90:'Учить все вопросы карточками',ticket:'Билет',mark:'Выучил',marked:'✓ Выучено',edit:'Изменить ответ',save:'Сохранить',cancel:'Отмена',orig:'Вернуть исходный',own:'Сохранён ваш вариант ответа',examTicket:'Режим экзамена',examSub:'Сначала ответьте сами, потом сравните.',write:'Напишите свой ответ (необязательно)',compare:'Сравнить с ответами',other:'Другой билет',knew:'Знал',forgot:'Не знал',aiNote:'Ответы на билеты — краткие планы, написанные AI (Claude): в файле ответов не было. Сверяйте с лекциями и действующим текстом законов.',ictNote:'В файле по ИКТ правильные ответы не отмечены: их определил AI (Claude).',polNote:'Правильные ответы — по правилу из файла «правильный ответ А».',lecNote:'Лекции приведены как в файле. Часть норм может быть устаревшей (например, о смертной казни и Конституции 1995 г.).',reset:'Сбросить прогресс',sure:'Нажмите ещё раз, чтобы стереть'}};
+kk:{tk:'билет',home:'Емтиханға дайындық',homeSub:'Тест тапсыр, билет тарт, есте қалмағанын қайтала.',tests:'Тесттер',tickets:'Билеттер',lectures:'Дәрістер',ticketsName:'Мемлекет және құқық теориясы мен тарихы',engName:'Шетел тілі I (ағылшын тілі)',hi:'Билет жаттаймыз ба?',yay:'Керемет!',more:'Тағы бір рет?',engNote:'Жауаптарды AI (Claude) жазған, файлда жауап болмаған. Эсселер — үлгі ғана: өзіңіз туралы деректерді ауыстырыңыз (мамандық заңгер деп алынды).',learned:'жатталды',qs:'сұрақ',mods:'Бөлімдер',count:'Сұрақ саны',all:'Барлығы',mode:'Режим',train:'Жаттығу',exam:'Емтихан',trainHint:'Жауаптың дұрыстығы бірден көрінеді.',examHint:'Нәтиже тест соңында шығады.',start:'Тестті бастау',cards:'Карточкамен жаттау',mistakes:'Қателермен жұмыс',bank:'Барлық сұрақтар мен жауаптар',back:'Артқа',next:'Келесі',prev:'Алдыңғы',finish:'Аяқтау',result:'Нәтиже',correct:'дұрыс',wrongList:'Қате жауаптар',yours:'Сіздің жауабыңыз',none:'жауап берілмеді',again:'Қайта тапсыру',perfect:'Барлық жауап дұрыс!',show:'Жауапты көрсету',know:'Білемін',repeat:'Тағы қайталау',left:'қалды',done:'Бұл жинақ толық жатталды',restart:'Басынан бастау',search:'Іздеу…',hide:'Жауаптарды жасыру',unhide:'Жауаптарды ашу',nothing:'Ештеңе табылмады.',draw:'Билет тарту',all90:'Барлық сұрақты карточкамен жаттау',ticket:'Билет',mark:'Жаттадым',marked:'✓ Жатталды',edit:'Жауапты өзгерту',save:'Сақтау',cancel:'Болдырмау',orig:'Бастапқы жауап',own:'Өз жауабыңыз сақталған',examTicket:'Емтихан режимі',examSub:'Алдымен өзіңіз жауап беріңіз, содан кейін салыстырыңыз.',write:'Жауабыңызды жазыңыз (міндетті емес)',compare:'Жауаптармен салыстыру',other:'Басқа билет',knew:'Білдім',forgot:'Білмедім',aiNote:'Билет жауаптары — AI (Claude) жазған қысқаша жоспар, файлда жауап болмаған. Дәріспен және заңның қолданыстағы мәтінімен тексеріңіз.',ictNote:'АКТ файлында дұрыс жауап белгіленбеген: жауаптарды AI (Claude) анықтады.',polNote:'Дұрыс жауаптар файлдағы «А жауабы дұрыс» ережесі бойынша.',lecNote:'Дәрістер файлдағы мәтін күйінде берілген. Кейбір нормалар ескірген болуы мүмкін (мысалы, өлім жазасы мен 1995 ж. Конституция туралы).',reset:'Прогресті өшіру',sure:'Өшіруді растау үшін қайта басыңыз'},
+ru:{tk:'билетов',home:'Подготовка к экзамену',homeSub:'Проходи тесты, тяни билеты, повторяй то, что не запомнилось.',tests:'Тесты',tickets:'Билеты',lectures:'Лекции',ticketsName:'Теория и история государства и права',engName:'Иностранный язык I (английский)',hi:'Учим билеты?',yay:'Отлично!',more:'Ещё разок?',engNote:'Ответы написал AI (Claude): в файле их не было. Сочинения — это образцы: замените факты о себе на свои (специальность взята «юрист»).',learned:'выучено',qs:'вопросов',mods:'Разделы',count:'Количество вопросов',all:'Все',mode:'Режим',train:'Тренировка',exam:'Экзамен',trainHint:'Правильность ответа видна сразу.',examHint:'Результат — в конце теста.',start:'Начать тест',cards:'Заучивать карточками',mistakes:'Работа над ошибками',bank:'Все вопросы и ответы',back:'Назад',next:'Дальше',prev:'Предыдущий',finish:'Завершить',result:'Результат',correct:'правильно',wrongList:'Ошибки',yours:'Ваш ответ',none:'нет ответа',again:'Пройти ещё раз',perfect:'Все ответы верные!',show:'Показать ответ',know:'Знаю',repeat:'Повторить ещё',left:'осталось',done:'Этот набор выучен полностью',restart:'Начать сначала',search:'Поиск…',hide:'Скрыть ответы',unhide:'Открыть ответы',nothing:'Ничего не найдено.',draw:'Тянуть билет',all90:'Учить все вопросы карточками',ticket:'Билет',mark:'Выучил',marked:'✓ Выучено',edit:'Изменить ответ',save:'Сохранить',cancel:'Отмена',orig:'Вернуть исходный',own:'Сохранён ваш вариант ответа',examTicket:'Режим экзамена',examSub:'Сначала ответьте сами, потом сравните.',write:'Напишите свой ответ (необязательно)',compare:'Сравнить с ответами',other:'Другой билет',knew:'Знал',forgot:'Не знал',aiNote:'Ответы на билеты — краткие планы, написанные AI (Claude): в файле ответов не было. Сверяйте с лекциями и действующим текстом законов.',ictNote:'В файле по ИКТ правильные ответы не отмечены: их определил AI (Claude).',polNote:'Правильные ответы — по правилу из файла «правильный ответ А».',lecNote:'Лекции приведены как в файле. Часть норм может быть устаревшей (например, о смертной казни и Конституции 1995 г.).',reset:'Сбросить прогресс',sure:'Нажмите ещё раз, чтобы стереть'}};
 
 const KEY='session-prep-v1';
 let S={known:{},wrong:{},own:{},lang:(navigator.language||'').startsWith('ru')?'ru':'kk'};
@@ -128,10 +130,10 @@ let keys=null, cfg={}, quiz=null;
 function page(html){keys=null;app.innerHTML=html;window.scrollTo(0,0)}
 const back=href=>`<div class="row"><a class="btn small" href="${href}">← ${t('back')}</a></div>`;
 
-const owl=say=>`<div class="owlbox" aria-hidden="true"><span class="say">${say}</span><span class="sprite owl" style="margin-top:14px"></span></div>`;
+const owl=say=>`<div class="owlbox" aria-hidden="true"><span class="say" data-type>${say}</span><span class="sprite owl" style="margin-top:14px"></span></div>`;
 function home(){
   const card=(href,name,ids,extra)=>`<a class="card" href="${href}"><h3>${esc(name)}</h3><div class="meta">${extra}</div>${bar(knownN(ids),ids.length)}<div class="meta">${knownN(ids)} / ${ids.length} ${t('learned')}</div></a>`;
-  page(`<div class="hero">${owl('?')}<div><h1>${t('home')}</h1><p class="sub">${t('homeSub')}</p></div></div>
+  page(`<div class="hero">${owl(t('hi'))}<div><h1>${t('home')}</h1><p class="sub">${t('homeSub')}</p></div></div>
   <h2>${t('tests')}</h2>${Object.entries(D.tests).map(([k,s])=>card('#t-'+k,s.name[S.lang],s.items.map(q=>q.id),s.items.length+' '+t('qs'))).join('')}
   <h2>${t('tickets')}</h2>${Object.values(SETS).map(s=>card(s.h?'#tickets-eng':'#tickets',t(s.name),idsOf(s),s.list.length+' '+t('tk')+' · '+idsOf(s).length+' '+t('qs'))).join('')}
   <h2>${t('lectures')}</h2><a class="card" href="#lectures"><h3>${t('lectures')}</h3><div class="meta">${D.lectures.map(l=>'№'+l.n).join(', ')}</div></a>
@@ -181,7 +183,7 @@ function question(){
     return `<button class="opt ${cls}" data-o="${o}" ${answered?'disabled':''}><b>${n+1}</b><span>${esc(q.o[o])}</span></button>`}).join('')}
   ${answered&&q.n?`<div class="note">${esc(q.n)}</div>`:''}</div>
   <div class="row">${z.mode==='exam'?`<button id="prev" ${z.i?'':'disabled'}>${t('prev')}</button>`:''}<button class="primary grow" id="next" ${z.mode==='train'&&!answered?'disabled':''}>${last?t('finish'):t('next')}</button></div>`);
-  const pick=o=>{if(answered)return;it.pick=o;if(z.mode==='train'){record(it);save()}question()};
+  const pick=o=>{if(answered)return;it.pick=o;if(z.mode==='train'&&q.a.includes(o))window.fx?.burst(app.querySelector(`[data-o="${o}"]`));if(z.mode==='train'){record(it);save()}question()};
   const next=()=>{if($('#next').disabled)return;if(last)result();else{z.i++;question()}};
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
   $('#next').onclick=next;
@@ -193,11 +195,12 @@ function result(){
   const z=quiz,ok=z.items.filter(it=>it.q.a.includes(it.pick)),bad=z.items.filter(it=>!it.q.a.includes(it.pick));
   if(z.mode==='exam'){z.items.forEach(record);save()}
   const sec=Math.round((Date.now()-z.start)/1000);
-  page(`<div class="hero">${owl(bad.length?'?':'!')}<div><h1>${t('result')}</h1><div class="score">${Math.round(ok.length/z.items.length*100)}%</div></div></div>
+  page(`<div class="hero">${owl(t(ok.length/z.items.length>=.8?'yay':'more'))}<div><h1>${t('result')}</h1><div class="score">${Math.round(ok.length/z.items.length*100)}%</div></div></div>
   <p class="sub">${ok.length} / ${z.items.length} ${t('correct')} · ${sec/60|0}:${String(sec%60).padStart(2,'0')}</p>
   <div class="row"><button class="primary grow" id="again">${t('again')}</button><a class="btn grow" href="#home">${t('home')}</a><button class="grow" id="sub">${t('back')}</button></div>
   ${bad.length?`<h2>${t('wrongList')}</h2>`+bad.map(it=>`<div class="card"><h3>${esc(it.q.q)}</h3>
   <p class="meta">${t('yours')}: ${it.pick===null?t('none'):esc(it.q.o[it.pick])}</p><p class="right">${esc(it.q.a.map(i=>it.q.o[i]).join(' / '))}</p>${it.q.n?`<div class="note">${esc(it.q.n)}</div>`:''}</div>`).join(''):`<div class="card">${t('perfect')}</div>`}`);
+  if(ok.length/z.items.length>=.8)window.fx?.burst();
   $('#again').onclick=()=>startQuiz(z.k,shuffle(z.items.map(x=>x.q)),z.mode);
   $('#sub').onclick=()=>subject(z.k);
 }
@@ -216,7 +219,7 @@ function flash(set,href){
     <div class="row" id="r1"><button class="primary grow" id="show">${t('show')}</button></div>
     <div class="row" id="r2" hidden><button class="grow" id="no">${t('repeat')}</button><button class="primary grow" id="yes">${t('know')}</button></div>`);
     const show=()=>{$('#a').hidden=false;$('#r1').hidden=true;$('#r2').hidden=false};
-    const mark=ok=>{queue.shift();if(ok)S.known[c.id]=1;else queue.splice(Math.min(4,queue.length),0,c);save();step()};
+    const mark=ok=>{queue.shift();if(ok)window.fx?.burst(queue.length?$('#yes'):null);if(ok)S.known[c.id]=1;else queue.splice(Math.min(4,queue.length),0,c);save();step()};
     $('#show').onclick=show;$('#yes').onclick=()=>mark(true);$('#no').onclick=()=>mark(false);$('#quit').onclick=leave;
     keys=e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
       if($('#r2').hidden){if(e.key===' '||e.key==='Enter'){e.preventDefault();show()}}else if(e.key==='1')mark(false);else if(e.key==='2')mark(true)};
@@ -269,7 +272,7 @@ function ticket(s,n){
       el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
         const a=b.dataset.a;
         if(a==='show')open=true;
-        if(a==='mark'){S.known[id]?delete S.known[id]:S.known[id]=1}
+        if(a==='mark'){S.known[id]?delete S.known[id]:(S.known[id]=1,window.fx?.burst(b))}
         if(a==='save'){const v=el.querySelector('textarea').value.trim();if(v&&v!==q.a)S.own[id]=v;else delete S.own[id]}
         if(a==='orig')delete S.own[id];
         save();draw(a==='edit');
@@ -290,7 +293,7 @@ function exam(s,n){
     clearInterval(timer);$('#cmp').disabled=true;
     x.q.forEach((q,i)=>{const id=tid(n,i,s),el=$(`[data-s="${i}"]`);
       el.innerHTML=`<div class="ans">${esc(ansOf(id,q.a))}</div><div class="row"><button class="small grow" data-v="0">${t('forgot')}</button><button class="small grow" data-v="1">${t('knew')}</button></div>`;
-      el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-v]').forEach(o=>o.classList.toggle('primary',o===b));if(+b.dataset.v)S.known[id]=1;else delete S.known[id];save()});
+      el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-v]').forEach(o=>o.classList.toggle('primary',o===b));if(+b.dataset.v){S.known[id]=1;window.fx?.burst(b)}else delete S.known[id];save()});
     });
   };
 }
@@ -392,6 +395,83 @@ set('--shelves',uri(120,96,art));
 for(const [left,top,delay] of [['8%','22%',0],['91%','46%',1.1],['5%','78%',2.1],['86%','84%',.6]]){
   const s=document.createElement('i');s.className='twinkle';s.style.cssText=`left:${left};top:${top};animation-delay:${delay}s`;document.body.append(s);
 }
+})();
+
+/* Effects modelled on Originkit's pixel-trail, gold-confetti-burst and typewriter, rewritten without React */
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const layer=z=>{
+  const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');c.style.zIndex=z;document.body.append(c);
+  const g=c.getContext('2d');
+  const fit=()=>{const d=Math.min(2,devicePixelRatio||1);c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)};
+  addEventListener('resize',fit);fit();
+  return {g,clear:()=>g.clearRect(0,0,innerWidth,innerHeight)};
+};
+
+/* pixel trail: a cell lights at once and fades slowly; it sits behind the cards so text stays readable */
+const trail=layer(-1), cells=new Map(), SIZE=14, HOLD=120, FADE=520;
+let last=null, trailOn=false;
+const drawTrail=now=>{
+  trail.clear();
+  for(const [k,born] of cells){
+    const age=now-born;
+    if(age>HOLD+FADE){cells.delete(k);continue}
+    const [x,y]=k.split(',');
+    trail.g.globalAlpha=.6*Math.min(1,1-(age-HOLD)/FADE);
+    trail.g.fillStyle='#f4c84e';trail.g.fillRect(x*SIZE+1,y*SIZE+1,SIZE-2,SIZE-2);
+  }
+  trailOn=cells.size>0;if(trailOn)requestAnimationFrame(drawTrail);
+};
+addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||calm.matches)return;
+  const now=performance.now(), from=last||e, dx=e.clientX-from.clientX, dy=e.clientY-from.clientY;
+  const steps=Math.min(60,Math.max(1,Math.ceil(Math.hypot(dx,dy)/(SIZE/2))));
+  for(let i=1;i<=steps;i++)cells.set(Math.floor((from.clientX+dx*i/steps)/SIZE)+','+Math.floor((from.clientY+dy*i/steps)/SIZE),now);
+  last={clientX:e.clientX,clientY:e.clientY};
+  if(!trailOn){trailOn=true;requestAnimationFrame(drawTrail)}
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>last=null);
+
+/* gold confetti: a small pop from the button, or a wide shower for a finished set */
+const conf=layer(20), bits=[], COLORS=['#f4c84e','#ffe9a3','#d99a2b','#e08a2c','#f3e4c6','#d8572f'];
+let confOn=false, prev=0;
+const drawConf=now=>{
+  const dt=Math.min(.05,Math.max(0,(now-prev)/1000));prev=now;
+  conf.clear();
+  for(let i=bits.length-1;i>=0;i--){
+    const p=bits[i];p.life-=dt;p.vy+=620*dt;p.vx*=1-1.4*dt;p.vy*=1-.9*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.spin*dt;
+    if(p.life<=0||p.y>innerHeight+20){bits.splice(i,1);continue}
+    const w=Math.max(2,Math.abs(Math.cos(p.a))*p.s);
+    conf.g.globalAlpha=Math.min(1,p.life*2.5);conf.g.fillStyle=p.c;conf.g.fillRect(Math.round(p.x-w/2),Math.round(p.y-p.s/2),Math.round(w),p.s);
+  }
+  confOn=bits.length>0;if(confOn)requestAnimationFrame(drawConf);
+};
+const spray=(x,y,n,power,life)=>{
+  for(let i=0;i<n;i++){
+    const ang=Math.random()*Math.PI*2, v=power*(.3+Math.random()*.7);
+    bits.push({x,y,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v-power*.6,s:4+(Math.random()*3|0)*2,a:Math.random()*6,spin:4+Math.random()*10,c:COLORS[Math.random()*COLORS.length|0],life:life*(.6+Math.random()*.4)});
+  }
+};
+window.fx={burst(el){
+  if(calm.matches)return;
+  if(el){const r=el.getBoundingClientRect();spray(r.left+r.width/2,r.top+r.height/2,22,230,.9)}
+  else for(const f of [.2,.5,.8])spray(innerWidth*f,innerHeight*.35,70,460,2.2);
+  if(!confOn){confOn=true;prev=performance.now();requestAnimationFrame(drawConf)}
+}};
+
+/* the owl types its line; the unwritten part stays invisible so nothing jumps */
+let timer;
+const type=()=>{
+  const el=document.querySelector('.say[data-type]');
+  if(!el||el.dataset.done)return;
+  el.dataset.done=1;clearInterval(timer);
+  if(calm.matches)return;
+  const text=el.textContent;let i=0;
+  const step=()=>{el.textContent=text.slice(0,i);const rest=document.createElement('span');rest.style.visibility='hidden';rest.textContent=text.slice(i);el.append(rest);if(i++>=text.length)clearInterval(timer)};
+  step();timer=setInterval(step,70);
+};
+new MutationObserver(type).observe(document.getElementById('app'),{childList:true});
+type();
 })();
 </script>
 </body>
