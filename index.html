@@ -253,12 +253,13 @@ function tickets(s){
 function ticket(s,n){
   const x=s.list.find(y=>y.n===n),root=s.h?'#tickets-eng':'#tickets';if(!x)return tickets(s);
   page(`${back(root)}<h1>${t('ticket')} №${n}</h1>
-  <div class="row"><a class="btn small" href="#exam-${s.h}${n}">${t('examTicket')}</a></div>
+  <div class="row"><a class="btn small" href="#exam-${s.h}${n}">${t('examTicket')}</a><button class="small" id="hid">${t(S.hideAns?'unhide':'hide')}</button></div>
   ${x.q.map((q,i)=>`<div class="card" data-i="${i}"></div>`).join('')}
   <div class="row">${n>1?`<a class="btn grow" href="#ticket-${s.h}${n-1}">← №${n-1}</a>`:''}${n<s.list.length?`<a class="btn grow" href="#ticket-${s.h}${n+1}">№${n+1} →</a>`:''}</div>
   <div class="note">${t(s.note)}</div>`);
+  $('#hid').onclick=()=>{S.hideAns=!S.hideAns;save();ticket(s,n)};
   app.querySelectorAll('[data-i]').forEach(el=>{
-    const i=+el.dataset.i,q=x.q[i],id=tid(n,i,s);let open=false;
+    const i=+el.dataset.i,q=x.q[i],id=tid(n,i,s);let open=!S.hideAns;
     const draw=editing=>{
       el.innerHTML=`<h3>${i+1}. ${qh(q.q)}</h3>
       ${editing?`<textarea style="min-height:220px" aria-label="${t('edit')}">${esc(ansOf(id,q.a))}</textarea>
